@@ -1,0 +1,31 @@
+{
+  "name": "Payments Golden Set",
+  "description": "Golden questions spanning docs, code, migration and runbook domains. relevant_refs are substrings matched against retrieved chunk title/section/content for retrieval metrics (Hit@K, MRR, MAP, NDCG).",
+  "items": [
+    {
+      "question": "How do I authenticate requests to the Payments API?",
+      "expected_answer": "Include an Authorization: Bearer <API_KEY> header.",
+      "relevant_refs": ["Authentication", "Bearer", "Payments API Overview"]
+    },
+    {
+      "question": "What breaks if we migrate from API v1 to v2 and which files need changes?",
+      "expected_answer": "amount becomes integer cents, endpoint moves to /v2/payments, Bearer auth, customer_email renamed; update charges.py and the base URL.",
+      "relevant_refs": ["Migrating from API v1 to v2", "Breaking changes", "Files that need changes"]
+    },
+    {
+      "question": "How do I create a charge in code with idempotency?",
+      "expected_answer": "Call create_charge with an idempotency_key; it sets the Idempotency-Key header.",
+      "relevant_refs": ["charges.py", "create_charge", "Idempotency"]
+    },
+    {
+      "question": "What should on-call do when there is a high error rate on charges?",
+      "expected_answer": "Check the processor status, inspect the dashboard, enable queue_charges flag if the processor is down.",
+      "relevant_refs": ["Runbook", "High error rate", "queue_charges"]
+    },
+    {
+      "question": "How are webhook signatures verified?",
+      "expected_answer": "Compute HMAC-SHA256 of the raw body with the webhook secret and compare to the Signature header.",
+      "relevant_refs": ["Webhooks", "signatures", "HMAC"]
+    }
+  ]
+}
